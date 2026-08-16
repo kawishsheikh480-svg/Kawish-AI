@@ -1,1 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kawish AI</title>
 
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#0b0d12;
+  color:#fff;
+  height:100vh;
+  overflow:hidden;
+}
+
+.app{
+  display:flex;
+  height:100vh;
+}
+
+.sidebar{
+  width:250px;
+  background:#11141b;
+  border-right:1px solid #292d36;
+  padding:18px;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  margin-bottom:25px;
+}
+
+.new-chat{
+  width:100%;
+  padding:12px;
+  border:1px solid #343944;
+  background:#1a1e27;
+  color:white;
+  border-radius:10px;
+  cursor:pointer;
+  margin-bottom:20px;
+}
+
+.info{
+  color:#858b99;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+
+.header{
+  padding:16px 20px;
+  border-bottom:1px solid #292d36;
+  font-size:18px;
+  font-weight:bold;
+}
+
+.chat{
+  flex:1;
+  overflow-y:auto;
+  padding:25px;
+}
+
+.welcome{
+  text-align:center;
+  margin-top:12vh;
+}
+
+.welcome h1{
+  font-size:36px;
+  margin-bottom:10px;
+}
+
+.welcome p{
+  color:#9298a6;
+}
+
+.message{
+  max-width:750px;
+  margin:15px auto;
+  padding:15px 18px;
+  border-radius:14px;
+  line-height:1.6;
+  white-space:pre-wrap;
+}
+
+.user{
+  background:#25304a;
+}
+
+.ai{
+  background:#171b24;
+  border:1px solid #292e39;
+}
+
+.bottom{
+  padding:15px 20px 20px;
+  border-top:1px solid #292d36;
+}
+
+.input-area{
+  max-width:800px;
+  margin:auto;
+  display:flex;
+  gap:10px;
+}
+
+input{
+  flex:1;
+  padding:15px;
+  border-radius:12px;
+  border:1px solid #343944;
+  background:#151821;
+  color:white;
+  outline:none;
+  font-size:15px;
+}
+
+button{
+  border:0;
+  border-radius:12px;
+  padding:0 20px;
+  background:#4f7cff;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:.9;
+}
+
+@media(max-width:700px){
+  .sidebar{display:none}
+  .chat{padding:15px}
+  .welcome h1{font-size:30px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="logo">🤖 Kawish AI</div>
+
+    <button class="new-chat" onclick="newChat()">
+      + New Chat
+    </button>
+
+    <div class="info">
+      Your personal AI assistant.<br><br>
+      Ask questions, learn new things,
+      and chat with Kawish AI.
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="header">
+      Kawish AI
+    </div>
+
+    <div class="chat" id="chat">
+
+      <div class="welcome" id="welcome">
+        <h1>👋 Hello!</h1>
+        <p>I'm Kawish AI. How can I help you today?</p>
+      </div>
+
+    </div>
+
+    <div class="bottom">
+      <div class="input-area">
+
+        <input
+          id="messageInput"
+          type="text"
+          placeholder="Message Kawish AI..."
+          onkeydown="handleKey(event)"
+        >
+
+        <button onclick="sendMessage()">
+          Send
+        </button>
+
+      </div>
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+
+function sendMessage(){
+
+  const input = document.getElementById("messageInput");
+  const text = input.value.trim();
+
+  if(!text) return;
+
+  const welcome = document.getElementById("welcome");
+  if(welcome) welcome.remove();
+
+  addMessage(text,"user");
+
+  input.value="";
+
+  setTimeout(function(){
+
+    let answer =
+      "Thanks for your message! 🤖\n\n" +
+      "Kawish AI is currently running in demo mode. " +
+      "A secure AI backend/API can be connected to give real AI answers.";
+
+    addMessage(answer,"ai");
+
+  },700);
+}
+
+function addMessage(text,type){
+
+  const chat = document.getElementById("chat");
+
+  const message = document.createElement("div");
+
+  message.className="message "+type;
+
+  message.textContent =
+    type==="user" ? "You: "+text : "Kawish AI: "+text;
+
+  chat.appendChild(message);
+
+  chat.scrollTop=chat.scrollHeight;
+}
+
+function handleKey(event){
+
+  if(event.key==="Enter"){
+    sendMessage();
+  }
+
+}
+
+function newChat(){
+
+  const chat=document.getElementById("chat");
+
+  chat.innerHTML=`
+    <div class="welcome" id="welcome">
+      <h1>👋 Hello!</h1>
+      <p>I'm Kawish AI. How can I help you today?</p>
+    </div>
+  `;
+
+}
+
+</script>
+
+</body>
+</html>
